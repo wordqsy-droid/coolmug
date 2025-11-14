@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoolMug</title>
+
+  <!-- GOOGLE FONTS -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- ANIMACIONES -->
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #f5f5f5; color: #333; overflow-x: hidden; }
+
+    /* HEADER */
+    header {
+      background: linear-gradient(135deg, #ff4d4d, #ff884d);
+      color: white;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+      animation: dropDown 1s ease;
+    }
+    @keyframes dropDown { from{ transform: translateY(-80px); opacity:0;} to{transform: translateY(0); opacity:1;} }
+
+    /* NAV */
+    nav {
+      background: #111;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      animation: fadeIn 1.5s ease;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 17px;
+      transition: 0.3s;
+    }
+    nav a:hover { color: #ff884d; transform: scale(1.1); }
+
+    @keyframes fadeIn { from{ opacity:0;} to{ opacity:1;} }
+
+    /* HERO */
+    .hero {
+      background: url('https://www.grupobillingham.com/blog/wp-content/uploads/2022/03/tazas-personalizadas.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 180px 20px;
+      text-align: center;
+      color: white;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.7);
+      animation: zoomIn 2s ease;
+    }
+    @keyframes zoomIn { from{ transform: scale(1.1);} to{ transform: scale(1);} }
+
+    .hero h1 { font-size: 60px; font-weight: 700; }
+    .hero p { font-size: 22px; margin-top: 10px; }
+
+    /* SECCIONES */
+    .section { padding: 70px 20px; max-width: 1300px; margin: auto; }
+    h2 { font-size: 38px; margin-bottom: 25px; color: #ff4d4d; text-align:center; }
+
+    /* PRODUCTOS */
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding-top: 20px;
+    }
+
+    .product {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: 0.4s;
+      position: relative;
+      overflow: hidden;
+      animation: floatUp 1s ease;
+    }
+
+    @keyframes floatUp { from{ transform: translateY(40px); opacity:0;} to{ transform: translateY(0); opacity:1;} }
+
+    .product:hover {
+      transform: translateY(-10px) scale(1.03);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      transition: 0.3s;
+    }
+    .product img:hover { transform: scale(1.07); }
+
+    .price { color: #ff4d4d; font-size: 24px; font-weight: bold; margin-top: 12px; }
+
+    .btn-buy {
+      background: #ff4d4d;
+      color: white;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+    .btn-buy:hover { background: #ff884d; transform: scale(1.08); }
+
+    /* GALERÍA */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding-top: 20px;
+    }
+    .gallery img { width:100%; border-radius:10px; transition:0.4s; }
+    .gallery img:hover { transform:scale(1.08); box-shadow:0 5px 20px rgba(0,0,0,0.2); }
+
+    /* FOOTER */
+    footer {
+      background: #111;
+      color: #bbb;
+      padding: 30px;
+      text-align: center;
+      margin-top: 40px;
+    }
+
+    /* ANIMACIÓN SCROLL */
+    .hidden { opacity: 0; transform: translateY(40px); transition: 1s; }
+    .show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CoolMug</h1>
+</header>
+
+<nav>
+  <a href="#inicio">Inicio</a>
+  <a href="#nosotros">Nosotros</a>
+  <a href="#shop">Tienda</a>
+  <a href="#galeria">Galería</a>
+  <a href="#contacto">Contacto</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="inicio">
+  <h1>Diseña tu taza y crea tu estilo.</h1>
+  <p>CoolMug transforma tus ideas en una taza única y especial.</p>
+</div>
+
+<!-- NOSOTROS -->
+<section class="section hidden" id="nosotros">
+  <h2>¿Quiénes Somos?</h2>
+  <p style="text-align:center; max-width:900px; margin:auto; font-size:18px;">
+    En <strong>CoolMug</strong> nos dedicamos a crear tazas personalizadas con diseños increíbles,
+    impresiones de alta calidad y estilos totalmente adaptados a tu gusto.
+    Cada taza está hecha con dedicación para ser un regalo especial o un detalle único para ti.
+  </p>
+</section>
+
+<!-- SHOP -->
+<section class="section hidden" id="shop">
+  <h2>Tienda</h2>
+
+  <div class="products">
+
+    <div class="product">
+      <img src="https://tazaspublicidad.es/blog/wp-content/uploads/2018/01/tazas-originales-personalizadas-boda-1024x1024.jpg" alt="Taza Clásica" />
+      <h3>Taza Clásica</h3>
+      <p>Personalizada con nombre, frase o imagen.</p>
+      <p class="price">S/ 15.00</p>
+      <button class="btn-buy">Comprar</button>
+    </div>
+
+    <div class="product">
+      <img src="https://i.pinimg.com/564x/09/89/24/0989249360f51c6a6e345bbf137ac216.jpg" alt="Taza Mágica" />
+      <h3>Taza Mágica</h3>
+      <p>Cambia de color con el calor. ¡Sorpresa asegurada!</p>
+      <p class="price">S/ 30.00</p>
+      <button class="btn-buy">Comprar</button>
+    </div>
+
+    <div class="product">
+      <img src="https://apreciart.pe/media/catalog/product/cache/e5e0055fc67962cf6eb0b1e5a0ef540b/t/a/tazas-con-foto-se-busca-one-piece.jpg" alt="Taza con Foto" />
+      <h3>Taza con Foto</h3>
+      <p>Impresión nítida de tus mejores recuerdos.</p>
+      <p class="price">S/ 22.00</p>
+      <button class="btn-buy">Comprar</button>
+    </div>
+
+    <div class="product">
+      <img src="https://i.etsystatic.com/11685866/r/il/78e361/1532903890/il_570xN.1532903890_svgk.jpg" alt="Set de Parejas" />
+      <h3>Set de Parejas</h3>
+      <p>Dos tazas con diseños complementarios.</p>
+      <p class="price">S/ 45.00</p>
+      <button class="btn-buy">Comprar</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="section hidden" id="galeria">
+  <h2>Galería CoolMug</h2>
+  <div class="gallery">
+    <img src="https://www.tarjetasdelivery.com/wp-content/uploads/2019/04/Tazas-Personalizadas.webp" />
+    <img src="https://http2.mlstatic.com/D_NQ_NP_649385-MPE83593104694_042025-O.webp" />
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRYW9kdb5M8X_xziYCCt6ukBXGLQ9MzeyF8YQ&s" />
+    <img src="https://lh5.googleusercontent.com/hf_9cU_92y-NtcRb_DwgHwQr8K1fuQb37kcf88BPYn58POJPp9d-DOiKcGcGB_rV68I5vXgeOXhsDfIz4T_5HLRm1iAz63DgfgvyTAkTU0w_Z5GyS2kYGOFKUCVTevKcHOID-ViWlsUMi9bElboAiTGQ7ukzCViwOdyh-jJe22dLfvB3d5WDTkDN2hdI_M_kq7yomskVsA" />
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section class="section hidden" id="contacto">
+  <h2>Contacto</h2>
+  <p style="text-align:center; font-size:18px;">Haz tu pedido o pregunta:</p>
+  <ul style="list-style:none; text-align:center; margin-top:20px; font-size:18px;">
+    <li><strong>WhatsApp:</strong> +51 936 039 365</li>
+    <li><strong>Instagram:</strong> @coolmug.pe</li>
+    <li><strong>Correo:</strong> contactocoolmug@gmail.com</li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2025 CoolMug - Tazas Personalizadas</p>
+</footer>
+
+<!-- JAVASCRIPT: Animación al hacer scroll -->
+<script>
+  const hiddenElements = document.querySelectorAll('.hidden');
+
+  function showOnScroll() {
+    const trigger = window.innerHeight * 0.85;
+
+    hiddenElements.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      if (top < trigger) {
+        el.classList.add('show');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', showOnScroll);
+  window.addEventListener('load', showOnScroll);
+</script>
+
+</body>
+</html>
